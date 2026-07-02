@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Root Finding App</title>
+    <!-- Chart.js for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX for Math Formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>⚙️ Konfigurasi Parameter</h2>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">🌙</button>
+            </div>
+            <p class="sidebar-desc">Masukkan pengaturan untuk komputasi:</p>
+            
+            <form id="calc-form">
+                <div class="form-group">
+                    <label for="function">Fungsi f(x)</label>
+                    <input type="text" id="function" name="function" value="x^3 - x - 2" required>
+                    <small>Contoh: x^3 - x - 2, sin(x), exp(x)-2</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="a_val">Batas Bawah (a)</label>
+                        <input type="number" id="a_val" name="a_val" value="1.0" step="0.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="b_val">Batas Atas (b)</label>
+                        <input type="number" id="b_val" name="b_val" value="2.0" step="0.5" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tol_val">Toleransi Error</label>
+                    <input type="number" id="tol_val" name="tol_val" value="0.0001" step="0.0001" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="max_iter">Maksimum Iterasi</label>
+                    <input type="number" id="max_iter" name="max_iter" value="50" step="1" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="method">Pilih Metode</label>
+                    <select id="method" name="method">
+                        <option value="Bandingkan Keduanya">Bandingkan Keduanya</option>
+                        <option value="Bisection">Bisection</option>
+                        <option value="Regula Falsi">Regula Falsi</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="submit-btn">🚀 Hitung Akar Sekarang</button>
+            </form>
+            
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 class="header-title">Root Finding Calculator ⚡</h1>
+                <p class="sub-title">Bisection & Regula Falsi Methods untuk Komputasi Numerik</p>
+            </header>
+
+            <div id="alert-container"></div>
+
+            <div id="results-container" class="hidden">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="tab-table">📋 Tabel Iterasi Lengkap</button>
+                    <button class="tab-btn" data-tab="tab-steps">📝 Langkah Perhitungan</button>
+                    <button class="tab-btn" data-tab="tab-graph">📈 Visualisasi Grafik</button>
+                    <button class="tab-btn" data-tab="tab-export">📥 Export Laporan</button>
+                </div>
+
+                <div class="tab-content active" id="tab-table">
+                    <div class="tables-wrapper" id="tables-wrapper">
+                        <!-- Tables will be injected here by JS -->
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-steps">
+                    <h3 class="section-title">Detail Langkah-langkah Perhitungan</h3>
+                    <p>Menampilkan rincian perhitungan matematis pada setiap iterasi.</p>
+                    <div class="tables-wrapper" id="steps-wrapper">
+                        <!-- Steps will be injected here by JS -->
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-graph">
+                    <h3 class="section-title">Grafik Fungsi f(x) dan Titik Akar</h3>
+                    <p id="graph-subtitle">Menampilkan kurva fungsi</p>
+                    <div class="chart-container">
+                        <canvas id="resultChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-export">
+                    <h3 class="section-title">Export Laporan Komputasi</h3>
+                    <p>Anda dapat mengunduh seluruh tabel iterasi dan ringkasan komputasi dalam format Excel atau PDF.</p>
+                    
+                    <div class="export-buttons">
+                        <button id="btn-export-excel" class="export-btn btn-excel">📊 Download Excel (.xlsx)</button>
+                        <button id="btn-export-pdf" class="export-btn btn-pdf">📄 Download PDF (.pdf)</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="script.js?v=2"></script>
+</body>
+</html>

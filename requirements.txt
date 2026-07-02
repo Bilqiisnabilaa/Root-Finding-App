@@ -1,0 +1,8 @@
+pandas
+numpy
+sympy
+openpyxl
+fpdf2
+fastapi
+uvicorn
+pydantic
